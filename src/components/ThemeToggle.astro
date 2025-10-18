@@ -1,0 +1,62 @@
+---
+// src/components/ThemeToggle.astro
+---
+
+<button id="theme-toggle" class="theme-toggle-button" aria-label="Toggle theme">
+  <span class="sun"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 9c-1.657 0-3 1.343-3 3s1.343 3 3 3 3-1.343 3-3-1.343-3-3-3m0-2a5 5 0 1 1 0 10 5 5 0 0 1 0-10"/><path d="M12 2a1 1 0 0 1 1 1v1a1 1 0 0 1-2 0V3a1 1 0 0 1 1-1m10 10a1 1 0 0 1-1 1h-1a1 1 0 0 1 0-2h1a1 1 0 0 1 1 1m-1 8a1 1 0 0 1-1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1m-16 0a1 1 0 0 1-1 1v1a1 1 0 0 1-2 0v-1a1 1 0 0 1 1-1M4.929 4.929a1 1 0 0 1 1.414 0l.707.707a1 1 0 0 1-1.414 1.414l-.707-.707a1 1 0 0 1 0-1.414m14.142 14.142a1 1 0 0 1 1.414 0l.707.707a1 1 0 0 1-1.414 1.414l-.707-.707a1 1 0 0 1 0-1.414M4.929 19.071a1 1 0 0 1 0-1.414l.707-.707a1 1 0 0 1 1.414 1.414l-.707.707a1 1 0 0 1-1.414 0m14.142-14.142a1 1 0 0 1 0-1.414l.707-.707a1 1 0 0 1 1.414 1.414l-.707.707a1 1 0 0 1-1.414 0"/></svg></span>
+  <span class="moon"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 11.5A2.5 2.5 0 0 1 14.5 9a2.5 2.5 0 0 0-5 0A2.5 2.5 0 0 1 12 11.5M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Z"/></svg></span>
+</button>
+
+<script is:inline>
+  const themeToggleButton = document.getElementById('theme-toggle');
+
+  themeToggleButton.addEventListener('click', () => {
+    const isDarkMode = document.documentElement.classList.toggle('dark-mode');
+    localStorage.setItem('theme', isDarkMode ? 'dark' : 'light');
+  });
+</script>
+
+<style>
+  .theme-toggle-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    color: var(--color-text);
+    position: relative;
+    width: 24px;
+    height: 24px;
+  }
+
+  .theme-toggle-button svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+
+  /* O ícone da lua fica escondido por padrão */
+  .moon {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  
+  /* No modo escuro, o ícone do sol fica escondido e o da lua aparece */
+  .dark-mode .sun {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  
+  .dark-mode .moon {
+    opacity: 1;
+    transform: scale(1);
+  }
+  
+  /* No modo claro (padrão), o ícone do sol aparece e o da lua fica escondido */
+  .sun {
+    opacity: 1;
+    transform: scale(1);
+  }
+</style>

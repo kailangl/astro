@@ -1,37 +1,62 @@
 ---
-// Component Imports
-import Counter from '../components/Counter';
-
-const someProps = {
-	count: 0,
-};
-
-// Full Astro Component Syntax:
-// https://docs.astro.build/basics/astro-components/
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<style>
-			html,
-			body {
-				font-family: system-ui;
-				margin: 0;
-			}
-			body {
-				padding: 2rem;
-			}
-		</style>
-	</head>
-	<body>
-		<main>
-			<Counter {...someProps} client:visible>
-				<h1>Hello, React!</h1>
-			</Counter>
-		</main>
-	</body>
-</html>
+<Layout title="Pão com Café - Início">
+  <main class="container">
+    <section class="hero">
+      <h1 class="hero-title">Bem-vindo ao meu mundo de palavras</h1>
+      <p class="hero-subtitle">Um universo de poesias e livros para explorar, onde cada verso e cada página revela uma nova jornada.</p>
+    </section>
+
+    <div class="grid">
+      <a href="/poesias" class="card-link">
+        <div class="card">
+          <h2 class="card-title">Poesias</h2>
+          <p class="card-excerpt">Uma coleção de poesias que exploram a alma humana, os sentimentos e as reflexões do cotidiano.</p>
+        </div>
+      </a>
+      <a href="/livros" class="card-link">
+        <div class="card">
+          <h2 class="card-title">Livros</h2>
+          <p class="card-excerpt">Mergulhe em histórias que transcendem o tempo, com personagens cativantes e enredos inesquecíveis.</p>
+        </div>
+      </a>
+    </div>
+  </main>
+</Layout>
+
+<style>
+  .hero {
+    text-align: center;
+    padding: 6rem 0;
+  }
+
+  .hero-title {
+    font-size: 4rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .hero-subtitle {
+    font-size: 1.25rem;
+    color: var(--color-secondary);
+    max-width: 60ch;
+    margin: 0 auto;
+  }
+
+  .card-link {
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .card-link .card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+</style>
