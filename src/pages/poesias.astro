@@ -1,17 +1,20 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { data } from '../data.js';
-
-const poesias = data.poesias;
+import { poesias } from '../data.js';
+import type { Post } from '../types';
+import Icon from '../components/Icon.jsx';
 ---
 
 <Layout title="Poesias">
   <main class="container">
     <header class="page-header">
-      <h1 class="page-title">Poesias</h1>
+      <h1 class="page-title">
+        <Icon name="poesias" size={48} />
+        Poesias
+      </h1>
     </header>
     <div class="grid">
-      {poesias.map(poesia => (
+      {poesias.map((poesia: Post) => (
         <a href={`/poesias/${poesia.slug}`} class="card-link">
           <div class="card">
             <h2 class="card-title">{poesia.title}</h2>
@@ -32,6 +35,10 @@ const poesias = data.poesias;
   .page-title {
     font-size: 3rem;
     font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
   }
 
   .card-link {

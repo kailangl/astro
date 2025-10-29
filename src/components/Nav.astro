@@ -1,11 +1,26 @@
-<nav class="flex gap-4">
-  <a href="/" class="nav-link">Home</a>
-  <a href="/poesias" class="nav-link">Poesias</a>
-  <a href="/livros" class="nav-link">Livros</a>
+---
+import Icon from './Icon.jsx';
+---
+<nav class="flex gap-4 items-center">
+  <a href="/" class="nav-link">
+    <Icon name="home" size={20} />
+    <span>Home</span>
+  </a>
+  <a href="/poesias" class="nav-link">
+    <Icon name="poesias" size={20} />
+    <span>Poesias</span>
+  </a>
+  <a href="/livros" class="nav-link">
+    <Icon name="livros" size={20} />
+    <span>Livros</span>
+  </a>
 </nav>
 
 <style>
   .nav-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     color: var(--color-text);
     text-decoration: none;
     padding: 0.5rem 1rem;
